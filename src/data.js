@@ -1,4 +1,4 @@
-let data=[
+let data = [
   {
     "id": 2,
     "name": "Urban Maverick Boots",
@@ -8,7 +8,8 @@ let data=[
     "price": 180,
     "discount": 15,
     "tags": ["Footwear", "Outdoor", "Classic"],
-    "isAvailable": true
+    "isAvailable": true,
+    "stock": 34
   },
   {
     "id": 3,
@@ -19,7 +20,8 @@ let data=[
     "price": 45,
     "discount": 0,
     "tags": ["Accessories", "Everyday Carry", "Tech"],
-    "isAvailable": true
+    "isAvailable": true,
+    "stock": 12
   },
   {
     "id": 4,
@@ -30,7 +32,8 @@ let data=[
     "price": 250,
     "discount": 50,
     "tags": ["Accessories", "Sport", "Fitness"],
-    "isAvailable": false
+    "isAvailable": false,
+    "stock": 0
   },
   {
     "id": 5,
@@ -41,7 +44,8 @@ let data=[
     "price": 75,
     "discount": 10,
     "tags": ["Apparel", "Casual", "Lounge"],
-    "isAvailable": true
+    "isAvailable": true,
+    "stock": 45
   },
   {
     "id": 6,
@@ -52,7 +56,8 @@ let data=[
     "price": 35,
     "discount": 5,
     "tags": ["Fitness", "Outdoor", "Eco-Friendly"],
-    "isAvailable": true
+    "isAvailable": true,
+    "stock": 19
   },
   {
     "id": 7,
@@ -63,7 +68,8 @@ let data=[
     "price": 140,
     "discount": 25,
     "tags": ["Travel", "Tech", "Gear"],
-    "isAvailable": true
+    "isAvailable": true,
+    "stock": 8
   },
   {
     "id": 8,
@@ -74,7 +80,8 @@ let data=[
     "price": 99,
     "discount": 15,
     "tags": ["Electronics", "Audio", "Tech"],
-    "isAvailable": false
+    "isAvailable": false,
+    "stock": 0
   },
   {
     "id": 9,
@@ -85,7 +92,8 @@ let data=[
     "price": 85,
     "discount": 0,
     "tags": ["Apparel", "Fashion", "Vintage"],
-    "isAvailable": true
+    "isAvailable": true,
+    "stock": 27
   },
   {
     "id": 10,
@@ -96,7 +104,8 @@ let data=[
     "price": 40,
     "discount": 10,
     "tags": ["Office", "Home", "Wellness"],
-    "isAvailable": true
+    "isAvailable": true,
+    "stock": 41
   },
   {
     "id": 11,
@@ -107,7 +116,8 @@ let data=[
     "price": 48,
     "discount": 8,
     "tags": ["Sport", "Fitness", "Apparel"],
-    "isAvailable": true
+    "isAvailable": true,
+    "stock": 15
   },
   {
     "id": 12,
@@ -118,7 +128,8 @@ let data=[
     "price": 60,
     "discount": 12,
     "tags": ["Kitchen", "Home", "Coffee"],
-    "isAvailable": false
+    "isAvailable": false,
+    "stock": 0
   },
   {
     "id": 13,
@@ -129,7 +140,8 @@ let data=[
     "price": 110,
     "discount": 20,
     "tags": ["Accessories", "Fashion", "Outdoor"],
-    "isAvailable": true
+    "isAvailable": true,
+    "stock": 22
   },
   {
     "id": 14,
@@ -140,7 +152,8 @@ let data=[
     "price": 28,
     "discount": 0,
     "tags": ["Home", "Decor", "Relaxation"],
-    "isAvailable": true
+    "isAvailable": true,
+    "stock": 50
   },
   {
     "id": 15,
@@ -151,7 +164,8 @@ let data=[
     "price": 65,
     "discount": 10,
     "tags": ["Fitness", "Wellness", "Sport"],
-    "isAvailable": true
+    "isAvailable": true,
+    "stock": 13
   },
   {
     "id": 16,
@@ -162,7 +176,8 @@ let data=[
     "price": 55,
     "discount": 5,
     "tags": ["Accessories", "Fashion", "Classic"],
-    "isAvailable": false
+    "isAvailable": false,
+    "stock": 0
   },
   {
     "id": 17,
@@ -173,7 +188,8 @@ let data=[
     "price": 38,
     "discount": 0,
     "tags": ["Everyday Carry", "Gear", "Outdoor"],
-    "isAvailable": true
+    "isAvailable": true,
+    "stock": 31
   },
   {
     "id": 18,
@@ -184,7 +200,8 @@ let data=[
     "price": 70,
     "discount": 15,
     "tags": ["Apparel", "Fashion", "Casual"],
-    "isAvailable": true
+    "isAvailable": true,
+    "stock": 7
   },
   {
     "id": 19,
@@ -195,7 +212,8 @@ let data=[
     "price": 89,
     "discount": 20,
     "tags": ["Office", "Home", "Tech"],
-    "isAvailable": true
+    "isAvailable": true,
+    "stock": 16
   },
   {
     "id": 20,
@@ -206,7 +224,8 @@ let data=[
     "price": 50,
     "discount": 10,
     "tags": ["Travel", "Accessories", "Classic"],
-    "isAvailable": true
+    "isAvailable": true,
+    "stock": 24
   },
   {
     "id": 21,
@@ -217,8 +236,9 @@ let data=[
     "price": 105,
     "discount": 15,
     "tags": ["Apparel", "Outdoor", "Sport"],
-    "isAvailable": false
+    "isAvailable": false,
+    "stock": 0
   }
-]
+];
 
 export default data;
