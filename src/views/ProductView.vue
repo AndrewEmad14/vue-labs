@@ -2,26 +2,26 @@
   import CarouselBanner from '@/components/CarouselBanner.vue';
   import ProductDetails from '@/components/ProductDetails.vue';
   import { onMounted, onUnmounted } from 'vue';
-  import { ref,watch } from 'vue';
-  const props = defineProps({
+  import { watch } from 'vue';
+  import { storeToRefs } from "pinia";
+
+import { useProductStore } from "@/stores/productStore";
+const props = defineProps({
   productId: {
     type: Number,
     required: true,
-  },
-  products:[Object]
+  }
 })
-const featuredProduct = ref({});
-const relatedProducts = ref([]);
+const productsStore = useProductStore();
+const { featuredProduct,relatedProducts} = storeToRefs(productsStore);
+const {getProductById,getRelatedProducts,fetchAllProducts} = productsStore
 onMounted(()=>console.log("prdouct view mounted"));
 onUnmounted(()=>console.log("product view unmounted"));
-const getPageData = () => {
-  console.log("Getting page data");
-  featuredProduct.value = props.products.find((p) => p.id === props.productId);
-  relatedProducts.value = props.products.filter(product=>{
-  const currentProductTags = new Set(featuredProduct.value.tags);
-  return product.tags.some(tag => currentProductTags.has(tag)) && product.id !== featuredProduct.value.id;
-
-})};
+const getPageData = async() => {
+  await fetchAllProducts();
+  await getProductById(props.productId);
+  getRelatedProducts();
+};
 watch(() => props.productId, getPageData,{immediate:true});
 
 </script>

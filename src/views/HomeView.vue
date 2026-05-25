@@ -1,11 +1,15 @@
 <script setup>
 import { onMounted, onUnmounted } from 'vue';
+import { useProductStore } from "@/stores/productStore";
+import { storeToRefs } from "pinia";
 import ProductCard from '@/components/ProductCard.vue';
 import CarouselBanner from '@/components/CarouselBanner.vue';
-defineProps({
-  products:[Object]
-})
-onMounted(()=>console.log("home view mounted"));
+const productsStore = useProductStore();
+const { products} = storeToRefs(productsStore);
+const {fetchAllProducts} = productsStore
+onMounted(async ()=>{
+    await fetchAllProducts()
+});
 onUnmounted(()=>console.log("home view unmounted"));
 
 
@@ -18,10 +22,10 @@ onUnmounted(()=>console.log("home view unmounted"));
     <h1 class="text-5xl font-normal italic">Andrew's <span class="not-italic">Store</span></h1>
   </div>
   <p class="mt-6 font-semibold text-xl mb-5">Popular Products</p>
-  <carousel-banner :filtered_products="products.slice(0,5)"/>
+  <carousel-banner :filtered_products="products?.slice(0,5) ?? []"/>
   <div class="grid grid-cols-4 gap-4 p-6">
     <div  v-for="product in products" :key="product.id">
-       <ProductCard :product="product" "/>
+      <ProductCard :product="product" />
     </div>
   </div>
   </div>

@@ -1,16 +1,18 @@
 <script setup>
-import data from '@/data';
+
 import { ref,onMounted, onUnmounted, provide } from 'vue';
 import Navbar from './components/Navbar.vue';
 import CustomFooter from './components/CustomFooter.vue';
+import { useLocalStorage } from '@vueuse/core';
+
 const cartCount=ref(0);
-const products = ref(data);
-provide ('addToCart',  (product)=>{
-  if(product.stock>1){
-    cartCount.value+=1
-    product.stock-=1;
-  }
-});
+
+// provide ('addToCart',  (product)=>{
+//   if(product.stock>1){
+//     cartCount.value+=1
+//     product.stock-=1;
+//   }
+// });
 
 onMounted(()=>console.log("mounted"));
 onUnmounted(()=>console.log("unmounted"));
@@ -22,7 +24,7 @@ onUnmounted(()=>console.log("unmounted"));
 
       <main class="space-y-8">
         
-        <RouterView :products="products" />
+        <RouterView  />
       </main>
       <!-- footer -->
        <custom-footer/>

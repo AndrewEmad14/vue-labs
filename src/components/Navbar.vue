@@ -1,10 +1,9 @@
 <script setup>
 import { onMounted, onUnmounted } from 'vue';
-
-defineProps({
-  cartCount: Number
-});
-
+import { useCartStore } from '@/stores/cartStore';
+import { storeToRefs } from 'pinia';
+const cartStore = useCartStore();
+const { cart } = storeToRefs(cartStore);
 onMounted(() => console.log("nav bar mounted"));
 onUnmounted(() => console.log("nav bar unmounted"));
 </script>
@@ -28,7 +27,7 @@ onUnmounted(() => console.log("nav bar unmounted"));
       <div class="relative inline-block m-1">
         <font-awesome-icon :icon="['fas', 'shopping-cart']" class="text-2xl" />
         <span class="absolute top-0 right-0 transform translate-x-1/2 -translate-y-1/2 flex h-5 w-5 items-center justify-center rounded-full bg-red-500 text-xs font-bold text-white">
-          {{ cartCount }}
+          {{ cart.length }}
         </span>
       </div>
     </RouterLink>

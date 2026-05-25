@@ -7,16 +7,20 @@ const props = defineProps({
 const discountedPrice = computed(() => {
   if (!props.currentProduct) return 0;
   const { price, discount } = props.currentProduct;
-  console.log(price,discount);
   const finalPrice = price * (1 - discount / 100);
   
   return Math.round(finalPrice * 100) / 100;
+});
+const isAvailable = computed(() => {
+  if (!props.currentProduct) return false;
+  return props.currentProduct.stock > 1;
 });
 onMounted(()=>console.log("product details mounted"));
 onUnmounted(()=>console.log("product details unmounted"));
 </script>
 <template>
-<div class="grid grid-cols-2 grid-flow-row gap-4">
+<div v-if="currentProduct">
+  <div class="grid grid-cols-2 grid-flow-row gap-4">
           <img class="w-full h-80 object-cover rounded-2xl"  :src="currentProduct.image" alt="Product Image">
           <div class="flex flex-col gap-5">
             <h3>{{ currentProduct.name }}</h3>
@@ -36,9 +40,9 @@ onUnmounted(()=>console.log("product details unmounted"));
             
             <p 
                 class="text-white text-center p-2 w-28 rounded-full font-medium"
-                :class="currentProduct.isAvailable ? 'bg-green-600' : 'bg-red-600'"
+                :class="isAvailable ? 'bg-green-600' : 'bg-red-600'"
               >
-                {{ currentProduct.isAvailable ? 'In Stock' : 'Out of Stock' }}
+                {{isAvailable ? 'In Stock' : 'Out of Stock' }}
               </p>
             </div>
               <div class="flex flex-wrap gap-2">
@@ -57,6 +61,7 @@ onUnmounted(()=>console.log("product details unmounted"));
 
           </div>
       </div>
+</div>
 </template>
 
 <style scoped>
