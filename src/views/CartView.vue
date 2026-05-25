@@ -3,7 +3,7 @@ import { onMounted, onUnmounted, computed } from 'vue';
 import { useCartStore } from '@/stores/cartStore';
 import { useProductStore } from '@/stores/productStore';
 import { storeToRefs } from 'pinia';
-import cartCard from '@/components/cartCard.vue';
+import cartCard from '@/components/CartCard.vue';
 const cartStore = useCartStore();
 const { cart, uniqueCartArray } = storeToRefs(cartStore);
 const productStore = useProductStore();
@@ -11,12 +11,12 @@ const {setStockProductById} = productStore
 const total = computed(() =>
   cart.value.reduce((sum, item) => sum + item.price, 0).toFixed(2)
 );
-const checkout = ()=>{
+const checkout = async () => {
     
-    cart.value.forEach((targetItem,index,self)=> {
-      const quantity = self.filter((item) => item.id === targetItem.id).length ?? 0
-      setStockProductById(targetItem.id,quantity)
-    })
+    for (const targetItem of uniqueCartArray.value) {
+    const quantity = cart.value.filter((item) => item.id === targetItem.id).length;
+    await setStockProductById(targetItem.id, quantity);
+  }
     cart.value= []
 }
 onMounted(() => console.log("cart mounted"));

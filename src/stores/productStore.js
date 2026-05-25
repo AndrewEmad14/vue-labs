@@ -28,7 +28,7 @@ export const useProductStore = defineStore('products',()=> {
   method: 'PUT',
   body:()=> JSON.stringify({
     ...featuredProduct.value,
-  stock: featuredProduct.value.stock - currentQuantity,
+  stock: featuredProduct.value.stock - currentQuantity.value,
   }),
 });
   
@@ -49,7 +49,7 @@ export const useProductStore = defineStore('products',()=> {
     currentQuantity.value = quantity
     await fetchProductById();
     await decreaseStock()
-    featuredProduct.value.stock-=value;
+    featuredProduct.value.stock-=quantity;
   }
 
 

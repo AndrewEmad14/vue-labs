@@ -13,7 +13,7 @@
         "Outdoor",
         "Classic"
       ],
-      "stock": 8
+      "stock": 4
     },
     {
       "id": "4",
@@ -43,7 +43,7 @@
         "Casual",
         "Lounge"
       ],
-      "stock": 9
+      "stock": 0
     },
     {
       "id": "6",
@@ -58,7 +58,7 @@
         "Outdoor",
         "Eco-Friendly"
       ],
-      "stock": 7
+      "stock": 5
     },
     {
       "id": "7",
@@ -118,7 +118,7 @@
         "Home",
         "Wellness"
       ],
-      "stock": 10
+      "stock": 1
     },
     {
       "id": "11",
